@@ -15,10 +15,14 @@ def convert_to_numerals(number):
 
     if number == 0:
         return "Invalid operation"
+    if number >= 10:
+        return calculate_vertical_addition(number)
+    
     return calculate_horizontal_addition(number)
 
     
-
+def calculate_vertical_addition(number):
+    return 'X' * int(number/10)
 
 def calculate_horizontal_addition(number):
     return 'I' * number

@@ -2,25 +2,17 @@ import pytest
 from roman_numerals import *
 
 def test_converts_zero():
-    assert  convert_to_numerals(0) == "Invalid operation"
-
-# Validate the correct number is returned from passing in a single digit number - For example 9
-
-# Validate the correct number is returned from passing in a two digit number - For example, 11/12
-
+    assert convert_to_numerals(0) == "Invalid operation"
 
 # Validate the pattern of numbers added together including other numbers that follow the same pattern e.g. 52
 # Includes horizontal (e.g. 1-3) and vertical (e.g. 11, 21, 31)
-def test_horizontal_digit_pattern():
-        assert convert_to_numerals(3) == "III"
-        assert convert_to_numerals(2) == "II"
-        assert convert_to_numerals(1) == 'I'
+@pytest.mark.parametrize("decimal_number,expected_roman_numeral", [(3,"III"), (2,"II"), (1,"I")])
+def test_horizontal_digit_pattern(decimal_number, expected_roman_numeral):
+        assert convert_to_numerals(decimal_number) == expected_roman_numeral
 
-# def test_vertical_digit_pattern():
-#         assert convert_to_numerals(30) == "XXX"
-#         assert convert_to_numerals(20) == "XX"
-#         assert convert_to_numerals(10) == 'X'
-    
+@pytest.mark.parametrize("decimal_number,expected_roman_numeral", [(30,"XXX"), (20,"XX"), (10,"X")])
+def test_vertical_digit_pattern(decimal_number, expected_roman_numeral):
+        assert convert_to_numerals(decimal_number) == expected_roman_numeral
 
 # Validate the one before pattern for 4 and 9 including other numbers that follow the same pattern e.g. 44; 19
 # 4, 9, 40 and 90, 400, 900, are subtractive pairs
