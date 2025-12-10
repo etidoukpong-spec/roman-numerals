@@ -1,32 +1,25 @@
-import unittest
-
-class TestRomanNumerals(unittest.TestCase):
-
-    def test_converts_one(self):
-        self.assertEqual(convert_to_numerals(1), 'I')
-
-################################################
-
 def convert_to_numerals(number):
-    pass
 
-if __name__ == '__main__':
-    unittest.main()
+    # values = [
+    #     (1, "I"),
+    #     (5, "V"),
+    #     (10, "X"),
+    #     (50, "L"),
+    #     (100, "C")
+    #     (500, "D")
+    #     (1000, "M"),
+    # ]
 
-    # def test_converts_base_five(self):
-    #     self.assertEqual(convert_to_numerals(5), 'V')
+    # ones = 0
+    # tens = 0
+
+    if number == 0:
+        return "Invalid operation"
+    return calculate_horizontal_addition(number)
+
     
-    # def test_converts_base_ten(self):
-    #     self.assertEqual(convert_to_numerals(10), 'X')
 
-    # def test_converts_base_fifty(self):
-    #     self.assertEqual(convert_to_numerals(50), 'L')
 
-    # def test_converts_base_one_hundred(self):
-    #     self.assertEqual(convert_to_numerals(100), 'C')
+def calculate_horizontal_addition(number):
+    return 'I' * number
 
-    # def test_converts_base_five_hundred(self):
-    #     self.assertEqual(convert_to_numerals(500), 'D')
-
-    # def test_converts_base_one_thousand(self):
-    #     self.assertEqual(convert_to_numerals(1000), 'M') 
